@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAE101 Exam Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #7c6cfc;
+    --accent2: #fc6c8f;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+
+  /* Header */
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 20px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 12px; }
+  .header-title { font-family: var(--mono); font-size: 14px; color: var(--accent); font-weight: 700; }
+  .header-sub { font-size: 12px; color: var(--muted); }
+  .badge { background: var(--accent); color: #fff; font-size: 10px; font-family: var(--mono); padding: 2px 8px; border-radius: 20px; margin-left: auto; }
+
+  /* Nav tabs */
+  .nav { display: flex; gap: 4px; padding: 12px 16px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn { background: none; border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 6px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Sections */
+  .section { display: none; padding: 16px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .card-title { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card-title .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* Two col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 600px) { .three-col { grid-template-columns: 1fr; } }
+
+  /* Mini cards */
+  .mini { border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.6; }
+  .mini strong { display: block; font-size: 12px; font-family: var(--mono); margin-bottom: 4px; }
+  .mini.blue { background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.25); color: #93c5fd; }
+  .mini.blue strong { color: var(--blue); }
+  .mini.green { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25); color: #86efac; }
+  .mini.green strong { color: var(--green); }
+  .mini.red { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.25); color: #fca5a5; }
+  .mini.red strong { color: var(--red); }
+  .mini.amber { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25); color: #fcd34d; }
+  .mini.amber strong { color: var(--amber); }
+  .mini.purple { background: rgba(124,108,252,0.1); border: 1px solid rgba(124,108,252,0.25); color: #a5b4fc; }
+  .mini.purple strong { color: var(--accent); }
+
+  /* Rule box */
+  .rule { background: var(--surface2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+  .rule strong { color: var(--text); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+  th { background: var(--surface2); color: var(--accent); font-family: var(--mono); font-size: 11px; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; color: var(--muted); border-bottom: 1px solid var(--border); }
+  td strong { color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+
+  /* Graph boxes */
+  .graph-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; }
+  .graph-title { font-family: var(--mono); font-size: 12px; color: var(--accent2); margin-bottom: 10px; }
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .step::before { counter-increment: step; content: counter(step); background: var(--accent); color: #fff; font-family: var(--mono); font-size: 11px; min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 1px; flex-shrink: 0; }
+  .step strong { color: var(--text); }
+
+  /* Big formula */
+  .formula { font-family: var(--mono); font-size: 15px; color: var(--green); background: var(--surface2); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; text-align: center; }
+
+  /* Tag */
+  .tag { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 20px; margin-left: 8px; }
+  .tag.micro { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .tag.macro { background: rgba(74,222,128,0.15); color: var(--green); }
+
+  /* Section header */
+  .section-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* SVG graphs */
+  .svg-wrap { background: var(--surface2); border-radius: 8px; padding: 12px; margin-bottom: 10px; overflow-x: auto; }
+  svg text { font-family: var(--mono); }
+
+  /* Highlight */
+  .hl { color: var(--accent2); font-weight: 600; }
+  .hl-green { color: var(--green); font-weight: 600; }
+  .hl-blue { color: var(--blue); font-weight: 600; }
+  .hl-amber { color: var(--amber); font-weight: 600; }
+
+  /* Summary row */
+  .summary-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .summary-pill { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--muted); }
+  .summary-pill strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">MAE101 // EXAM CHEAT SHEET</div>
+    <div class="header-sub">Economic Principles — T1 2026</div>
+  </div>
+  <div class="badge">OPEN BOOK ✓</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showTab('overview')">Overview</button>
+  <button class="nav-btn" onclick="showTab('sd')">Supply & Demand</button>
+  <button class="nav-btn" onclick="showTab('intervention')">Floor & Ceiling</button>
+  <button class="nav-btn" onclick="showTab('elasticity')">Elasticity</button>
+  <button class="nav-btn" onclick="showTab('welfare')">Surplus & DWL</button>
+  <button class="nav-btn" onclick="showTab('externality')">Externalities</button>
+  <button class="nav-btn" onclick="showTab('goods')">Types of Goods</button>
+  <button class="nav-btn" onclick="showTab('monopoly')">Monopoly</button>
+  <button class="nav-btn" onclick="showTab('macro')">GDP & Indicators</button>
+  <button class="nav-btn" onclick="showTab('money')">Money Market</button>
+  <button class="nav-btn" onclick="showTab('adas')">AD-AS Model</button>
+  <button class="nav-btn" onclick="showTab('policy')">Fiscal & Monetary</button>
+  <button class="nav-btn" onclick="showTab('trade')">Trade & BOP</button>
+  <button class="nav-btn" onclick="showTab('graphs')">All Graphs</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="tab-overview" class="section active">
+  <div class="section-label">FULL COURSE SUMMARY</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> MICROECONOMICS TOPICS</div>
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key concept</th><th>Graph needed?</th></tr>
+      <tr><td>1</td><td><strong>Supply & Demand</strong></td><td>D slopes down, S slopes up, cross = equilibrium</td><td>✅ Yes</td></tr>
+      <tr><td>2</td><td><strong>Price Floor</strong></td><td>Min price ABOVE P* → SURPLUS</td><td>✅ Yes</td></tr>
+      <tr><td>3</td><td><strong>Price Ceiling</strong></td><td>Max price BELOW P* → SHORTAGE</td><td>✅ Yes</td></tr>
+      <tr><td>4</td><td><strong>Elasticity</strong></td><td>PED = %ΔQd ÷ %ΔP. >1 elastic, <1 inelastic</td><td>Sometimes</td></tr>
+      <tr><td>5</td><td><strong>CS / PS / DWL</strong></td><td>CS above P*, PS below P*, DWL = lost triangle</td><td>✅ Yes</td></tr>
+      <tr><td>6</td><td><strong>Externalities</strong></td><td>Negative = overproduce. Positive = underproduce</td><td>✅ Yes</td></tr>
+      <tr><td>7</td><td><strong>Types of Goods</strong></td><td>Rival/excludable grid. Public good = free rider</td><td>No</td></tr>
+      <tr><td>8</td><td><strong>Monopoly</strong></td><td>MR=MC → Qm → up to D → Pm. DWL exists</td><td>✅ Yes</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> MACROECONOMICS TOPICS</div>
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key concept</th><th>Graph needed?</th></tr>
+      <tr><td>9</td><td><strong>GDP / Inflation / Unemployment</strong></td><td>GDP = C+I+G+(X-M). CPI measures inflation</td><td>Sometimes</td></tr>
+      <tr><td>10</td><td><strong>Money Market</strong></td><td>Money supply vertical, demand slopes down, rate = intersection</td><td>✅ Yes</td></tr>
+      <tr><td>11</td><td><strong>Exchange Rates</strong></td><td>AUD up → exports expensive, imports cheap</td><td>Sometimes</td></tr>
+      <tr><td>12</td><td><strong>AD-AS Model</strong></td><td>AD slopes down, SRAS up, LRAS vertical</td><td>✅ Yes</td></tr>
+      <tr><td>13</td><td><strong>Fiscal & Monetary Policy</strong></td><td>Fiscal = tax/spend. Monetary = interest rates (RBA)</td><td>✅ Yes</td></tr>
+      <tr><td>14</td><td><strong>Balance of Payments & Trade</strong></td><td>Current account + Capital account. Comparative advantage</td><td>Sometimes</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> EXAM STRATEGY</div>
+    <div class="rule"><strong>4 questions, all compulsory, 2 hours.</strong> That's 30 mins per question. Don't spend more than 35 mins on any one question.</div>
+    <div class="rule"><strong>Draw the graph FIRST</strong> — it forces your thinking and gets you marks even if your explanation is incomplete.</div>
+    <div class="rule"><strong>Label everything</strong> — P*, Q*, curve names, axes. Every label = marks.</div>
+    <div class="rule"><strong>Structure every answer:</strong> (1) State what's happening, (2) Draw/describe the graph, (3) Explain the outcome.</div>
+  </div>
+</div>
+
+<!-- SUPPLY & DEMAND -->
+<div id="tab-sd" class="section">
+  <div class="section-label">SUPPLY & DEMAND <span class="tag micro">MICRO</span></div>
+
+  <div class="two-col">
+    <div class="mini blue"><strong>DEMAND — slopes DOWN</strong>Price up → quantity down. More buyers enter when price falls. Shifts RIGHT when: income rises, preferences change, substitutes get expensive.</div>
+    <div class="mini green"><strong>SUPPLY — slopes UP</strong>Price up → quantity up. More sellers enter when price rises. Shifts RIGHT when: costs fall, technology improves, more producers.</div>
+  </div>
+
+  <div class="formula">EQUILIBRIUM: Qd = Qs → find P* and Q*</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>SHIFT OUTCOMES</div>
+    <table>
+      <tr><th>What shifts</th><th>Direction</th><th>New Price</th><th>New Quantity</th></tr>
+      <tr><td>Demand</td><td>RIGHT ↑</td><td class="hl-green">UP</td><td class="hl-green">UP</td></tr>
+      <tr><td>Demand</td><td>LEFT ↓</td><td class="hl">DOWN</td><td class="hl">DOWN</td></tr>
+      <tr><td>Supply</td><td>RIGHT ↑</td><td class="hl">DOWN</td><td class="hl-green">UP</td></tr>
+      <tr><td>Supply</td><td>LEFT ↓</td><td class="hl-green">UP</td><td class="hl">DOWN</td></tr>
+    </table>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Supply & Demand</div>
+    <div class="steps">
+      <div class="step"><strong>Draw axes</strong> — vertical = Price (P), horizontal = Quantity (Q). Arrow at end of each.</div>
+      <div class="step"><strong>Draw D</strong> — diagonal line top-left to bottom-right. Label "D" at the end.</div>
+      <div class="step"><strong>Draw S</strong> — diagonal line bottom-left to top-right. Label "S" at the end.</div>
+      <div class="step"><strong>Mark equilibrium</strong> — dot where D and S cross. Dotted lines to both axes. Label <strong>P*</strong> and <strong>Q*</strong>.</div>
+      <div class="step">If something shifts — draw a NEW dashed line, label it D' or S'. Mark new equilibrium P** and Q**.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOOR & CEILING -->
+<div id="tab-intervention" class="section">
+  <div class="section-label">PRICE FLOOR & CEILING <span class="tag micro">MICRO</span></div>
+
+  <div class="two-col">
+    <div class="mini green">
+      <strong>PRICE FLOOR = MINIMUM PRICE</strong>
+      Line sits <span class="hl-green">ABOVE P*</span> (HIGH on graph)<br>
+      High price → sellers want MORE (Qs) → buyers want LESS (Qd)<br>
+      Qs > Qd = <span class="hl-green">SURPLUS</span><br><br>
+      📌 Example: minimum wage<br>
+      📌 Binding only if ABOVE P*
+    </div>
+    <div class="mini red">
+      <strong>PRICE CEILING = MAXIMUM PRICE</strong>
+      Line sits <span class="hl">BELOW P*</span> (LOW on graph)<br>
+      Low price → buyers want MORE (Qd) → sellers want LESS (Qs)<br>
+      Qd > Qs = <span class="hl">SHORTAGE</span><br><br>
+      📌 Example: rent control<br>
+      📌 Binding only if BELOW P*
+    </div>
+  </div>
+
+  <div class="rule"><strong>Memory trick:</strong> Floor is HIGH (above P*) → SURPLUS. Ceiling is LOW (below P*) → SHORTAGE.</div>
+  <div class="rule"><strong>"Binding"</strong> = the government price actually affects the market. If floor is below P* — nobody cares, market already trades above it.</div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Price Floor</div>
+    <div class="steps">
+      <div class="step">Draw base supply & demand graph with P* and Q* marked.</div>
+      <div class="step">Draw a <strong>horizontal line ABOVE P*</strong>. Label it <strong>Pf</strong> on both the line and the price axis.</div>
+      <div class="step">Where Pf meets Supply → dotted line down → label <strong>Qs</strong> (further right).</div>
+      <div class="step">Where Pf meets Demand → dotted line down → label <strong>Qd</strong> (further left).</div>
+      <div class="step">Draw bracket between Qs and Qd on x-axis. Write <strong>SURPLUS</strong>.</div>
+    </div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Price Ceiling</div>
+    <div class="steps">
+      <div class="step">Draw base supply & demand graph with P* and Q* marked.</div>
+      <div class="step">Draw a <strong>horizontal line BELOW P*</strong>. Label it <strong>Pc</strong> on both the line and price axis.</div>
+      <div class="step">Where Pc meets Demand → dotted line down → label <strong>Qd</strong> (further right).</div>
+      <div class="step">Where Pc meets Supply → dotted line down → label <strong>Qs</strong> (further left).</div>
+      <div class="step">Draw bracket between Qs and Qd. Write <strong>SHORTAGE</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ELASTICITY -->
+<div id="tab-elasticity" class="section">
+  <div class="section-label">ELASTICITY <span class="tag micro">MICRO</span></div>
+
+  <div class="formula">PED = % change in Quantity Demanded ÷ % change in Price</div>
+
+  <div class="three-col">
+    <div class="mini blue"><strong>ELASTIC — PED > 1</strong>Buyers react a lot. Luxuries, many substitutes. CS knife skins, holidays, Netflix.</div>
+    <div class="mini amber"><strong>UNIT ELASTIC — PED = 1</strong>Proportional reaction. Revenue unchanged when price changes.</div>
+    <div class="mini green"><strong>INELASTIC — PED < 1</strong>Buyers barely react. Necessities, no substitutes. Insulin, petrol, cigarettes.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>REVENUE RULE — comes up in calculations</div>
+    <table>
+      <tr><th></th><th>Elastic (PED > 1)</th><th>Inelastic (PED < 1)</th></tr>
+      <tr><td>Price goes UP</td><td class="hl">Revenue FALLS</td><td class="hl-green">Revenue RISES</td></tr>
+      <tr><td>Price goes DOWN</td><td class="hl-green">Revenue RISES</td><td class="hl">Revenue FALLS</td></tr>
+    </table>
+    <div class="rule" style="margin-top:8px"><strong>Why?</strong> Elastic = buyers escape when price rises (you lose more customers than you gain from higher price). Inelastic = buyers are stuck, they pay whatever.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>CALCULATION EXAMPLE</div>
+    <div class="rule">Price rises from $10 → $12. Quantity falls from 100 → 80.<br>
+    <strong>% change in Q</strong> = (80-100)/100 × 100 = <span class="hl-green">-20%</span><br>
+    <strong>% change in P</strong> = (12-10)/10 × 100 = <span class="hl-blue">+20%</span><br>
+    <strong>PED</strong> = 20/20 = <span class="hl-amber">1.0 → Unit elastic</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>WHAT DETERMINES ELASTICITY?</div>
+    <div class="two-col">
+      <div class="mini purple"><strong>More elastic when:</strong>Many substitutes available. Luxury good. Long time horizon. Large % of income.</div>
+      <div class="mini amber"><strong>More inelastic when:</strong>No substitutes. Necessity. Short time horizon. Tiny % of income.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>PRICE ELASTICITY OF SUPPLY (PES)</div>
+    <div class="formula">PES = % change in Quantity Supplied ÷ % change in Price</div>
+    <div class="rule">Elastic supply = producers can ramp up fast. Inelastic = takes time (crops, buildings). <strong>More time = more elastic.</strong></div>
+  </div>
+</div>
+
+<!-- WELFARE -->
+<div id="tab-welfare" class="section">
+  <div class="section-label">CONSUMER/PRODUCER SURPLUS & DWL <span class="tag micro">MICRO</span></div>
+
+  <div class="three-col">
+    <div class="mini blue"><strong>CONSUMER SURPLUS (CS)</strong>Triangle ABOVE price line, BELOW demand curve. Value buyers kept — paid less than willing to pay.</div>
+    <div class="mini green"><strong>PRODUCER SURPLUS (PS)</strong>Triangle BELOW price line, ABOVE supply curve. Extra revenue sellers earned above minimum they'd accept.</div>
+    <div class="mini red"><strong>DEADWEIGHT LOSS (DWL)</strong>Triangle of value DESTROYED by intervention. Nobody gets it — it simply vanishes. Not the same as tax revenue.</div>
+  </div>
+
+  <div class="rule"><strong>Total Welfare = CS + PS.</strong> Free market maximises this — no intervention = no waste.</div>
+  <div class="rule"><strong>CRITICAL DISTINCTION:</strong> Tax revenue = rectangle collected by government (value transferred, not lost). DWL = triangle = trades that don't happen at all (value destroyed, gone forever).</div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Tax and DWL</div>
+    <div class="steps">
+      <div class="step">Draw base S&D graph. Mark equilibrium P* Q*.</div>
+      <div class="step">Tax creates a gap — buyers pay higher price <strong>Pb</strong>, sellers receive lower price <strong>Ps</strong>. Mark both on price axis.</div>
+      <div class="step">New quantity traded = <strong>Qt</strong> (less than Q*). Mark on x-axis.</div>
+      <div class="step">Rectangle between Pb and Ps from 0 to Qt = <strong>Tax Revenue</strong> (government gets this).</div>
+      <div class="step">Triangle between Qt and Q* (between D and S lines) = <strong>DWL</strong>. Shade it. Nobody gets this.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>EXAM SENTENCE TO USE</div>
+    <div class="rule">"Government intervention reduces total welfare by creating deadweight loss — trades that would have benefited both buyers and sellers no longer occur. This value is not collected by anyone; it is lost to society."</div>
+  </div>
+</div>
+
+<!-- EXTERNALITIES -->
+<div id="tab-externality" class="section">
+  <div class="section-label">EXTERNALITIES & MARKET FAILURE <span class="tag micro">MICRO</span></div>
+
+  <div class="rule"><strong>Market failure</strong> = when the free market left alone produces the wrong amount — too much or too little.</div>
+  <div class="rule"><strong>Externality</strong> = when a transaction between buyer and seller affects a third party who has nothing to do with the deal.</div>
+
+  <div class="two-col">
+    <div class="mini red">
+      <strong>NEGATIVE EXTERNALITY</strong>
+      Third party is HARMED.<br>
+      Market produces TOO MUCH.<br>
+      MSC sits ABOVE supply (S).<br>
+      Qmarket > Qoptimal → overproduction.<br><br>
+      📌 Example: factory pollution, cigarettes<br>
+      📌 Fix: <strong>Pigouvian tax</strong> on producer
+    </div>
+    <div class="mini green">
+      <strong>POSITIVE EXTERNALITY</strong>
+      Third party BENEFITS.<br>
+      Market produces TOO LITTLE.<br>
+      MSB sits ABOVE demand (D).<br>
+      Qmarket < Qoptimal → underproduction.<br><br>
+      📌 Example: vaccines, education<br>
+      📌 Fix: <strong>Subsidy</strong> to buyer
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>KEY TERMS</div>
+    <table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><strong>MPC</strong></td><td>Marginal Private Cost — what the seller actually pays</td></tr>
+      <tr><td><strong>MSC</strong></td><td>Marginal Social Cost — MPC + harm to third parties</td></tr>
+      <tr><td><strong>MPB</strong></td><td>Marginal Private Benefit — what the buyer personally gets</td></tr>
+      <tr><td><strong>MSB</strong></td><td>Marginal Social Benefit — MPB + benefit to third parties</td></tr>
+    </table>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Negative Externality</div>
+    <div class="steps">
+      <div class="step">Draw base S&D. S line = MPC. Label D as "D = MPB".</div>
+      <div class="step">Draw a second supply line ABOVE and LEFT of MPC. Label it <strong>MSC</strong>.</div>
+      <div class="step">Where MPC meets D = market equilibrium → label <strong>Qmarket</strong>.</div>
+      <div class="step">Where MSC meets D = social optimum → label <strong>Qoptimal</strong>.</div>
+      <div class="step">Triangle between Qoptimal and Qmarket = <strong>DWL</strong>. Shade it. Add arrow showing overproduction.</div>
+    </div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Positive Externality</div>
+    <div class="steps">
+      <div class="step">Draw base S&D. D line = MPB. Label S as "S = MPC".</div>
+      <div class="step">Draw a second demand line ABOVE and RIGHT of MPB. Label it <strong>MSB</strong>.</div>
+      <div class="step">Where MPB meets S = market equilibrium → label <strong>Qmarket</strong>.</div>
+      <div class="step">Where MSB meets S = social optimum → label <strong>Qoptimal</strong>.</div>
+      <div class="step">Triangle between Qmarket and Qoptimal = <strong>DWL</strong>. Add arrow showing underproduction.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPES OF GOODS -->
+<div id="tab-goods" class="section">
+  <div class="section-label">TYPES OF GOODS <span class="tag micro">MICRO</span></div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>THE FOUR TYPES — two questions decide</div>
+    <div class="rule">1. Can you stop someone using it? → <strong>Excludable</strong> (yes) or <strong>Non-excludable</strong> (no)</div>
+    <div class="rule">2. Does one person using it reduce it for others? → <strong>Rival</strong> (yes) or <strong>Non-rival</strong> (no)</div>
+    <table>
+      <tr><th></th><th>RIVAL</th><th>NON-RIVAL</th></tr>
+      <tr><td><strong>EXCLUDABLE</strong></td><td><strong>Private good</strong><br>Burger, CS skin, car</td><td><strong>Club good</strong><br>Netflix, gym, toll road</td></tr>
+      <tr><td><strong>NON-EXCLUDABLE</strong></td><td><strong>Common resource</strong><br>Fish in ocean, forests</td><td><strong>Public good</strong><br>Street lights, defence</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>FREE RIDER PROBLEM</div>
+    <div class="rule"><strong>Public goods</strong> — can't exclude anyone, so people use without paying. Nobody wants to pay. Private market won't provide it. <strong>Government must step in.</strong></div>
+    <div class="rule">Example: Street lighting. You can't turn it off for non-payers. Everyone hopes someone else pays. Nobody does. Government provides it through taxes.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>GAMING EXAMPLES</div>
+    <div class="two-col">
+      <div class="mini blue"><strong>Private good</strong>Your Steam game licence — yours only. Rival + excludable.</div>
+      <div class="mini green"><strong>Club good</strong>Xbox Game Pass — need subscription (excludable) but millions play at once (non-rival).</div>
+    </div>
+    <div class="two-col">
+      <div class="mini amber"><strong>Common resource</strong>Public server with limited slots — anyone joins (non-excludable) but fills up (rival).</div>
+      <div class="mini purple"><strong>Public good</strong>Anti-cheat software protecting everyone — non-excludable, non-rival.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MONOPOLY -->
+<div id="tab-monopoly" class="section">
+  <div class="section-label">MONOPOLY & MARKET STRUCTURES <span class="tag micro">MICRO</span></div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>MARKET STRUCTURES</div>
+    <table>
+      <tr><th>Structure</th><th>Sellers</th><th>Product</th><th>Example</th></tr>
+      <tr><td><strong>Perfect competition</strong></td><td>Many</td><td>Identical</td><td>Wheat, fish</td></tr>
+      <tr><td><strong>Monopolistic competition</strong></td><td>Many</td><td>Differentiated</td><td>Restaurants, clothing</td></tr>
+      <tr><td><strong>Oligopoly</strong></td><td>Few large</td><td>Similar</td><td>Airlines, phones</td></tr>
+      <tr><td><strong>Monopoly</strong></td><td>ONE only</td><td>Unique</td><td>Water company</td></tr>
+    </table>
+  </div>
+
+  <div class="rule"><strong>Golden rule for any firm:</strong> Produce where MR = MC. If MR > MC make more. If MR < MC make less.</div>
+
+  <div class="two-col">
+    <div class="mini red"><strong>MONOPOLY</strong>One firm, no competitors. Sets own price. MR is BELOW demand curve. Produces less, charges more. Creates DWL.</div>
+    <div class="mini blue"><strong>PERFECT COMPETITION</strong>Price taker. Price = MR = MC. Produces more, charges less. No DWL. Maximum welfare.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Monopoly (5 steps)</div>
+    <div class="steps">
+      <div class="step">Draw axes. Draw <strong>D</strong> sloping down. Label it D.</div>
+      <div class="step">Draw <strong>MR</strong> — starts from same point as D on the price axis but is STEEPER. It hits the x-axis at the halfway point of D. Label MR.</div>
+      <div class="step">Draw <strong>MC</strong> — horizontal flat line (or gently upward). Label MC.</div>
+      <div class="step">Where MR meets MC → drop straight DOWN to x-axis → label <strong>Qm</strong>. Dotted line up to D curve → across to price axis → label <strong>Pm</strong>.</div>
+      <div class="step">Shade rectangle between Pm and MC from 0 to Qm = <strong>Profit</strong>. Shade triangle to right of Qm between D and MC = <strong>DWL</strong>.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>MONOPOLY vs PERFECT COMPETITION</div>
+    <table>
+      <tr><th></th><th>Monopoly</th><th>Perfect Competition</th></tr>
+      <tr><td>Price</td><td class="hl">Higher (Pm)</td><td class="hl-green">Lower (Pc = MC)</td></tr>
+      <tr><td>Quantity</td><td class="hl">Lower (Qm)</td><td class="hl-green">Higher (Qc)</td></tr>
+      <tr><td>Profit</td><td class="hl-green">Yes (rectangle)</td><td>Zero (long run)</td></tr>
+      <tr><td>DWL</td><td class="hl">Yes — society loses</td><td class="hl-green">No — efficient</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- MACRO: GDP -->
+<div id="tab-macro" class="section">
+  <div class="section-label">GDP, INFLATION & UNEMPLOYMENT <span class="tag macro">MACRO</span></div>
+
+  <div class="formula">GDP = C + I + G + (X − M)</div>
+  <div class="rule"><strong>C</strong> = Consumption (households) &nbsp;|&nbsp; <strong>I</strong> = Investment (businesses) &nbsp;|&nbsp; <strong>G</strong> = Government spending &nbsp;|&nbsp; <strong>X−M</strong> = Net exports (exports minus imports)</div>
+
+  <div class="three-col">
+    <div class="mini blue">
+      <strong>GDP</strong>
+      Total value of all goods & services produced in a country in one year. Measures economic size and growth.<br><br>
+      Nominal GDP = at current prices.<br>
+      Real GDP = adjusted for inflation.
+    </div>
+    <div class="mini red">
+      <strong>INFLATION</strong>
+      General rise in price level over time. Measured by CPI (Consumer Price Index).<br><br>
+      High inflation = purchasing power falls. RBA target = 2–3% per year.
+    </div>
+    <div class="mini amber">
+      <strong>UNEMPLOYMENT</strong>
+      % of labour force without a job but actively looking. Natural rate exists even in healthy economy (frictional + structural).<br><br>
+      Cyclical unemployment = caused by recession.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>TYPES OF UNEMPLOYMENT</div>
+    <table>
+      <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>Frictional</strong></td><td>Between jobs by choice</td><td>Graduated, looking for first job</td></tr>
+      <tr><td><strong>Structural</strong></td><td>Skills don't match available jobs</td><td>Factory worker in automated industry</td></tr>
+      <tr><td><strong>Cyclical</strong></td><td>Due to economic downturn</td><td>Laid off during recession</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- MONEY MARKET -->
+<div id="tab-money" class="section">
+  <div class="section-label">MONEY MARKET & INTEREST RATES <span class="tag macro">MACRO</span></div>
+
+  <div class="two-col">
+    <div class="mini blue"><strong>MONEY DEMAND — slopes DOWN</strong>Lower interest rate → people want to hold more cash. Higher rate → hold less (invest it instead).</div>
+    <div class="mini green"><strong>MONEY SUPPLY — VERTICAL</strong>Fixed by the central bank (RBA). Does not depend on interest rate.</div>
+  </div>
+
+  <div class="rule"><strong>Interest rate</strong> = where money supply meets money demand. This is the "price of money".</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>RBA ACTIONS & EFFECTS</div>
+    <table>
+      <tr><th>RBA action</th><th>Money supply</th><th>Interest rate</th><th>Effect on economy</th></tr>
+      <tr><td>Increases money supply</td><td>Shifts RIGHT</td><td class="hl-green">Falls</td><td>More borrowing, more spending</td></tr>
+      <tr><td>Decreases money supply</td><td>Shifts LEFT</td><td class="hl">Rises</td><td>Less borrowing, less spending</td></tr>
+    </table>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Money Market</div>
+    <div class="steps">
+      <div class="step">Draw axes. Vertical = Interest Rate (r). Horizontal = Quantity of Money (M).</div>
+      <div class="step">Draw <strong>Money Demand (MD)</strong> — slopes DOWN left to right. Label MD.</div>
+      <div class="step">Draw <strong>Money Supply (MS)</strong> — VERTICAL line. Label MS.</div>
+      <div class="step">Where they intersect = equilibrium interest rate <strong>r*</strong>. Dotted line to vertical axis.</div>
+      <div class="step">If RBA increases supply → shift MS right → new lower r*. If decreases → shift left → higher r*.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>EXCHANGE RATES</div>
+    <div class="two-col">
+      <div class="mini green"><strong>AUD APPRECIATES (rises)</strong>Exports more expensive for foreigners → they buy less. Imports cheaper for us → we buy more.</div>
+      <div class="mini red"><strong>AUD DEPRECIATES (falls)</strong>Exports cheaper for foreigners → they buy more. Imports expensive for us → we buy less.</div>
+    </div>
+    <div class="rule"><strong>What causes AUD to rise?</strong> Higher Australian interest rates → foreign investors buy AUD to invest here → demand for AUD rises → AUD appreciates.</div>
+  </div>
+</div>
+
+<!-- AD-AS -->
+<div id="tab-adas" class="section">
+  <div class="section-label">AD-AS MODEL <span class="tag macro">MACRO</span></div>
+
+  <div class="three-col">
+    <div class="mini blue"><strong>AD — slopes DOWN</strong>Aggregate Demand. Total spending in the economy. C+I+G+(X-M). Shifts right = more spending = boom.</div>
+    <div class="mini green"><strong>SRAS — slopes UP</strong>Short Run Aggregate Supply. What firms produce at each price level. Shifts right = more capacity.</div>
+    <div class="mini amber"><strong>LRAS — VERTICAL</strong>Long Run Aggregate Supply. Economy's maximum output at full employment. Cannot be shifted by demand policies.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>TWO KEY GAPS</div>
+    <div class="two-col">
+      <div class="mini red">
+        <strong>INFLATIONARY GAP</strong>
+        AD shifted too far RIGHT.<br>
+        Output > LRAS → economy overheating.<br>
+        Prices rising, inflation high.<br><br>
+        Fix: <strong>Contractionary policy</strong><br>
+        → raise taxes, cut spending<br>
+        → raise interest rates<br>
+        → shift AD back LEFT
+      </div>
+      <div class="mini blue">
+        <strong>RECESSIONARY GAP</strong>
+        AD shifted too far LEFT.<br>
+        Output < LRAS → unemployment high.<br>
+        Economy in recession.<br><br>
+        Fix: <strong>Expansionary policy</strong><br>
+        → cut taxes, increase spending<br>
+        → cut interest rates<br>
+        → shift AD back RIGHT
+      </div>
+    </div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: AD-AS Model</div>
+    <div class="steps">
+      <div class="step">Draw axes. Vertical = Price Level (P). Horizontal = Real GDP (Y).</div>
+      <div class="step">Draw <strong>LRAS</strong> — VERTICAL line. Label LRAS. Mark <strong>Yf</strong> (full employment output) on x-axis.</div>
+      <div class="step">Draw <strong>SRAS</strong> — slopes UP. Label SRAS.</div>
+      <div class="step">Draw <strong>AD</strong> — slopes DOWN. Label AD. Where AD meets SRAS = equilibrium. Mark price level and output.</div>
+      <div class="step">If AD is RIGHT of LRAS = inflationary gap. If LEFT of LRAS = recessionary gap. Show with arrow and label the gap.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FISCAL & MONETARY -->
+<div id="tab-policy" class="section">
+  <div class="section-label">FISCAL & MONETARY POLICY <span class="tag macro">MACRO</span></div>
+
+  <div class="two-col">
+    <div class="mini blue">
+      <strong>FISCAL POLICY — Government</strong>
+      Tools: taxes and government spending.<br><br>
+      <span class="hl-green">Expansionary:</span> spend more, tax less → AD shifts RIGHT → fixes recession.<br><br>
+      <span class="hl">Contractionary:</span> spend less, tax more → AD shifts LEFT → fixes inflation.
+    </div>
+    <div class="mini green">
+      <strong>MONETARY POLICY — RBA</strong>
+      Tools: interest rates (cash rate).<br><br>
+      <span class="hl-green">Expansionary:</span> cut rates → cheaper to borrow → more spending → AD shifts RIGHT.<br><br>
+      <span class="hl">Contractionary:</span> raise rates → expensive to borrow → less spending → AD shifts LEFT.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>POLICY RESPONSE TABLE — use this in exam</div>
+    <table>
+      <tr><th>Problem</th><th>Gap type</th><th>Fiscal response</th><th>Monetary response</th></tr>
+      <tr><td>Recession, high unemployment</td><td class="hl-blue">Recessionary gap</td><td>↑ spending, ↓ taxes</td><td>↓ interest rates</td></tr>
+      <tr><td>Inflation, overheating economy</td><td class="hl">Inflationary gap</td><td>↓ spending, ↑ taxes</td><td>↑ interest rates</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>HOW MONETARY POLICY WORKS — chain of effects</div>
+    <div class="rule"><strong>RBA cuts rates →</strong> cheaper to borrow → households borrow more → businesses invest more → spending rises → AD shifts RIGHT → GDP rises, unemployment falls.</div>
+    <div class="rule"><strong>RBA raises rates →</strong> expensive to borrow → spending falls → AD shifts LEFT → inflation falls, but unemployment may rise.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Policy fixing a recessionary gap</div>
+    <div class="steps">
+      <div class="step">Draw AD-AS with LRAS vertical. Show AD intersecting SRAS to the LEFT of LRAS. Label the recessionary gap.</div>
+      <div class="step">Draw a new AD curve (dashed) shifted RIGHT. Label it <strong>AD'</strong>.</div>
+      <div class="step">Show new intersection closer to LRAS. Mark new higher price level and higher output.</div>
+      <div class="step">Write: "Expansionary fiscal/monetary policy shifts AD right, closing the recessionary gap and reducing unemployment."</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRADE & BOP -->
+<div id="tab-trade" class="section">
+  <div class="section-label">INTERNATIONAL TRADE & BALANCE OF PAYMENTS <span class="tag macro">MACRO</span></div>
+
+  <div class="two-col">
+    <div class="mini blue"><strong>CURRENT ACCOUNT</strong>Trade in goods and services + income flows. Surplus = exports > imports. Deficit = imports > exports.</div>
+    <div class="mini green"><strong>CAPITAL & FINANCIAL ACCOUNT</strong>Flow of money for investment. Foreign investment coming IN = surplus. Money leaving = deficit.</div>
+  </div>
+
+  <div class="rule"><strong>Balance of Payments must balance:</strong> Current account + Capital account = 0. If current account is in deficit, capital account must be in surplus.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>COMPARATIVE ADVANTAGE</div>
+    <div class="rule"><strong>Core idea:</strong> Countries should specialise in what they produce most efficiently — even if one country is better at EVERYTHING, both countries still benefit from trade.</div>
+    <div class="rule"><strong>Opportunity cost:</strong> Produce the good where your opportunity cost is LOWER than the other country. That's your comparative advantage.</div>
+    <div class="rule"><strong>Example:</strong> Australia produces wool cheaply. Japan produces electronics cheaply. Both benefit by specialising and trading — even if Japan could also produce wool.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>TARIFFS</div>
+    <div class="rule"><strong>Tariff</strong> = a tax on imported goods. Raises the domestic price of imports.</div>
+    <table>
+      <tr><th>Who</th><th>Effect of tariff</th></tr>
+      <tr><td>Domestic producers</td><td class="hl-green">WIN — less foreign competition, higher price</td></tr>
+      <tr><td>Domestic consumers</td><td class="hl">LOSE — pay higher prices, buy less</td></tr>
+      <tr><td>Government</td><td class="hl-green">Collects tariff revenue</td></tr>
+      <tr><td>Society overall</td><td class="hl">LOSES — deadweight loss created</td></tr>
+    </table>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// HOW TO DRAW: Tariff effect</div>
+    <div class="steps">
+      <div class="step">Draw S&D for domestic market. Show world price <strong>Pw</strong> as horizontal line BELOW domestic equilibrium.</div>
+      <div class="step">At Pw: domestic quantity supplied (Qs) is small, domestic Qd is large. Gap = imports.</div>
+      <div class="step">Tariff raises price to <strong>Pw + tariff</strong>. Draw new horizontal line higher up.</div>
+      <div class="step">At new price: domestic Qs rises, Qd falls. Imports shrink. Show the changes.</div>
+      <div class="step">Two DWL triangles appear (one from lost consumer surplus to producers, one lost entirely). Shade them.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL GRAPHS -->
+<div id="tab-graphs" class="section">
+  <div class="section-label">ALL GRAPHS QUICK REFERENCE</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>THE BASE — every graph starts here</div>
+    <div class="rule">Axes: <strong>Price (P)</strong> vertical, <strong>Quantity (Q)</strong> horizontal. Draw D sloping down, S sloping up. Mark intersection as P* and Q* with dotted lines. This is your starting point for EVERY micro graph.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 1: Supply & Demand shift</div>
+    <div class="rule">Base graph → draw new D' or S' as dashed line → new intersection → label P** and Q** → arrow showing direction of shift.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 2: Price Floor (surplus)</div>
+    <div class="rule">Base graph → horizontal line ABOVE P* → label Pf → where Pf hits S = Qs (right) → where Pf hits D = Qd (left) → bracket = SURPLUS.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 3: Price Ceiling (shortage)</div>
+    <div class="rule">Base graph → horizontal line BELOW P* → label Pc → where Pc hits D = Qd (right) → where Pc hits S = Qs (left) → bracket = SHORTAGE.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 4: Negative Externality</div>
+    <div class="rule">Base graph (S = MPC, D = MPB) → draw MSC ABOVE and LEFT of S → where MPC meets D = Qmarket → where MSC meets D = Qoptimal → DWL triangle between them → overproduction arrow.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 5: Positive Externality</div>
+    <div class="rule">Base graph (S = MPC, D = MPB) → draw MSB ABOVE and RIGHT of D → where MPB meets S = Qmarket → where MSB meets S = Qoptimal → DWL triangle → underproduction arrow.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 6: Monopoly</div>
+    <div class="rule">Draw D → draw MR below D (same intercept, twice as steep) → draw MC horizontal → MR=MC gives Qm → up to D gives Pm → Profit rectangle (Pm to MC, 0 to Qm) → DWL triangle to the right.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 7: Money Market</div>
+    <div class="rule">Axes: Interest rate (r) vertical, Money (M) horizontal → MD slopes down → MS is VERTICAL → intersection = r* → RBA shifts MS left/right to change rates.</div>
+  </div>
+
+  <div class="graph-box">
+    <div class="graph-title">// GRAPH 8: AD-AS Model</div>
+    <div class="rule">Axes: Price level (P) vertical, Real GDP (Y) horizontal → LRAS vertical at Yf → SRAS slopes up → AD slopes down → intersection shows equilibrium → gap left of LRAS = recession, right = inflation.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>LABELS TO NEVER FORGET</div>
+    <div class="summary-row">
+      <div class="summary-pill"><strong>P*</strong> equilibrium price</div>
+      <div class="summary-pill"><strong>Q*</strong> equilibrium quantity</div>
+      <div class="summary-pill"><strong>Pf</strong> floor price</div>
+      <div class="summary-pill"><strong>Pc</strong> ceiling price</div>
+      <div class="summary-pill"><strong>Qs</strong> quantity supplied</div>
+      <div class="summary-pill"><strong>Qd</strong> quantity demanded</div>
+      <div class="summary-pill"><strong>MSC</strong> social cost curve</div>
+      <div class="summary-pill"><strong>MSB</strong> social benefit curve</div>
+      <div class="summary-pill"><strong>Qm</strong> monopoly quantity</div>
+      <div class="summary-pill"><strong>Pm</strong> monopoly price</div>
+      <div class="summary-pill"><strong>MR</strong> marginal revenue</div>
+      <div class="summary-pill"><strong>MC</strong> marginal cost</div>
+      <div class="summary-pill"><strong>DWL</strong> deadweight loss</div>
+      <div class="summary-pill"><strong>CS</strong> consumer surplus</div>
+      <div class="summary-pill"><strong>PS</strong> producer surplus</div>
+      <div class="summary-pill"><strong>LRAS</strong> long run AS (vertical)</div>
+      <div class="summary-pill"><strong>Yf</strong> full employment output</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
